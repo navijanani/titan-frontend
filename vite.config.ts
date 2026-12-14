@@ -7,7 +7,9 @@ export default defineConfig({
     port: 5173,
     proxy: {
       "/api": {
-        target: "http://127.0.0.1:8765",
+        // Local backend by default. To use the deployed API instead:
+        // BACKEND_URL=https://backend-10135586824.development.catalystappsail.com npm run dev
+        target: process.env.BACKEND_URL ?? "http://127.0.0.1:8765",
         changeOrigin: true,
       },
     },
